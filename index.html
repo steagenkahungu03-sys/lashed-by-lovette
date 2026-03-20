@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lash'd by Lovette</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+}
+
+/* HERO (HER PHOTO BACKGROUND) */
+.hero {
+    height: 100vh;
+    background: url('images/lovette.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+/* DARK OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* HERO CONTENT */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hero h1 {
+    font-size: 50px;
+    color: gold;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.btn {
+    background: gold;
+    color: black;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* SECTION */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* SLIDESHOW SECTION */
+.slideshow {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+}
+
+.slides {
+    display: none;
+}
+
+.slides img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* FADE ANIMATION */
+.fade {
+    animation: fadeEffect 1.5s;
+}
+
+@keyframes fadeEffect {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+/* SERVICES */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid gold;
+}
+
+.card h3 {
+    color: gold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Lash'd by Lovette</h1>
+        <p>Luxury Lashes. Bold Confidence.</p>
+
+        <button class="btn"
+        onclick="window.location.href='https://wa.me/254720354064?text=Hi%20Lovette,%20I%20would%20like%20to%20book%20lashes'">
+            Book via WhatsApp
+        </button>
+    </div>
+
+</section>
+
+<!-- SLIDESHOW -->
+<section class="section">
+    <h2 style="color:gold;">Our Work</h2>
+
+    <div class="slideshow">
+
+        <div class="slides fade">
+            <img src="images/lash1.jpg">
+        </div>
+
+        <div class="slides fade">
+            <img src="images/lash2.jpg">
+        </div>
+
+        <div class="slides fade">
+            <img src="images/lash3.jpg">
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+    <h2 style="color:gold;">Services</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Classic Lashes</h3>
+            <p>Natural, clean and elegant.</p>
+        </div>
+
+        <div class="card">
+            <h3>Hybrid Lashes</h3>
+            <p>Volume + length combo.</p>
+        </div>
+
+        <div class="card">
+            <h3>Volume Lashes</h3>
+            <p>Full, bold and dramatic.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lash'd by Lovette</p>
+</footer>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    let i;
+    let slides = document.getElementsByClassName("slides");
+
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    slideIndex++;
+    if (slideIndex > slides.length) {slideIndex = 1}
+
+    slides[slideIndex-1].style.display = "block";
+
+    setTimeout(showSlides, 3000);
+}
+</script>
+
+</body>
+</html>
